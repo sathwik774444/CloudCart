@@ -10,33 +10,53 @@
 //   }, []);
 
 //   return (
-//     <div>
+//     <div className="container">
 //       <h2>Products</h2>
-//       <div style={{ display: "flex", flexWrap: "wrap" }}>
-//         {products.map(p => <ProductCard key={p._id} product={p} />)}
+//       <div className="product-grid">
+//         {products.map((p) => (
+//           <ProductCard key={p._id} product={p} />
+//         ))}
 //       </div>
 //     </div>
 //   );
 // }
-import { useEffect, useState } from "react";
-import api from "../api";
-import ProductCard from "../components/ProductCard";
+import React, { useEffect, useState } from 'react';
+import ProductCard from '../components/ProductCard';
+import axios from 'axios';
 
-export default function HomePage() {
+const Home = () => {
   const [products, setProducts] = useState([]);
+  const [cart, setCart] = useState([]);
 
   useEffect(() => {
-    api.get("/products").then(res => setProducts(res.data));
+    axios.get('/api/products')
+      .then(res => setProducts(res.data))
+      .catch(err => console.log(err));
   }, []);
 
+  const addToCart = (product) => {
+    setCart([...cart, product]);
+    // Optional: Save cart to backend
+  };
+
   return (
-    <div className="container">
-      <h2>Products</h2>
+    <div>
+      <h1>Products</h1>
       <div className="product-grid">
-        {products.map((p) => (
-          <ProductCard key={p._id} product={p} />
+        {products.map(product => (
+          <ProductCard key={product._id} product={product} addToCart={addToCart} />
         ))}
+      </div>
+      <div>
+        <h2>Cart ({cart.length})</h2>
+        <ul>
+          {cart.map((item, idx) => (
+            <li key={idx}>{item.name} - ₹{item.price}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );
-}
+};
+
+export default Home;
