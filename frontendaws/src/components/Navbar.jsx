@@ -1,25 +1,14 @@
 import { Link } from "react-router-dom";
-import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
 
-export default function Navbar() {
-  const { user, logout } = useContext(AuthContext);
-
+function Navbar() {
   return (
-    <nav style={{ padding: "1rem", background: "#eee" }}>
-      <Link to="/">Home</Link> |{" "}
-      {user ? (
-        <>
-          <span>Welcome {user.name}</span> |{" "}
-          <button onClick={logout}>Logout</button> |{" "}
-          <Link to="/cart">Cart</Link>
-        </>
-      ) : (
-        <>
-          <Link to="/login">Login</Link> |{" "}
-          <Link to="/register">Register</Link>
-        </>
-      )}
+    <nav>
+      <Link to="/">Home</Link>
+      <Link to="/login">Login</Link>
+      <Link to="/signup">Signup</Link>
+      <Link to="/cart">Cart</Link>
     </nav>
   );
 }
+
+export default Navbar;

@@ -15,10 +15,7 @@ const app = express();
 app.use(express.json());
 
 // Allow frontend (React) to talk to backend
-app.use(cors({
-  origin: "http://localhost:3000", // React dev server
-  credentials: true
-}));
+app.use(cors());
 
 // Routes
 app.use("/api/auth", require("./routes/authRoutes"));

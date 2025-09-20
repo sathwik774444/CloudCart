@@ -1,23 +1,13 @@
-// import { Link } from "react-router-dom";
+import React from "react";
 
-// export default function ProductCard({ product }) {
-//   return (
-//     <div className="product-card" >
-//       <h3>{product.title}</h3>
-//       <p>${product.price}</p>
-//       <Link to={`/product/${product._id}`}>View</Link>
-//     </div>
-//   );
-// }
-import React from 'react';
-
-const ProductCard = ({ product, addToCart }) => {
+const ProductCard = ({ product, onAdd }) => {
   return (
     <div className="product-card">
-      <img src={product.imageUrl} alt={product.name} className="product-image" />
+      <img src={product.imageUrl} alt={product.name} />
       <h3>{product.name}</h3>
-      <p>₹{product.price}</p>
-      <button onClick={() => addToCart(product)}>Add to Cart</button>
+      <p>{product.description}</p>
+      <strong>₹{product.price}</strong>
+      <button onClick={onAdd}>Add to Cart</button>
     </div>
   );
 };

@@ -1,34 +1,41 @@
-import { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect } from 'react';
+import API from '../services/api';
 
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem("token") || null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (token) {
-      const storedUser = JSON.parse(localStorage.getItem("user"));
-      setUser(storedUser);
-    }
-  }, [token]);
+    const checkUser = async()=>{
+      const token = localStorage.getItem('token');
+      if(token){
+        try{
+          const res = await API.get('/auth/me');
+          setUser(res.data);//user without password
+        }catch(err){
+          console.error('Token invalid or expired:', err);
+          localStorage.removeItem('token');//clear bad token
+        }
+      }
+      setLoading(false);
+    };
+    checkUser();
+  }, []);
 
-  const login = (data) => {
-    setToken(data.token);
-    setUser(data.user);
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
+  const loginUser = (userData) => {
+    setUser(userData);
+    localStorage.setItem('token', userData.token);//save token for persistence
   };
 
-  const logout = () => {
-    setToken(null);
+  const logoutUser = () => {
     setUser(null);
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    localStorage.removeItem('token');
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
+    <AuthContext.Provider value={{ user, loginUser, logoutUser, loading }}>
       {children}
     </AuthContext.Provider>
   );

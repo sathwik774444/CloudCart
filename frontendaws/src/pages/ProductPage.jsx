@@ -1,37 +1,46 @@
-import { useParams } from "react-router-dom";
-import { useEffect, useState, useContext } from "react";
-import api from "../api";
-import { AuthContext } from "../context/AuthContext";
+import React, { useEffect, useState, useContext } from "react";
+import API from "../services/api";
+import ProductCard from "../components/ProductCard";
+import { CartContext } from "../context/CartContext";
 
-export default function ProductPage() {
-  const { id } = useParams();
-  const [product, setProduct] = useState(null);
-  const { token } = useContext(AuthContext);
+const ProductPage = () => {
+  const [products, setProducts] = useState([]);
+  const { addToCart } = useContext(CartContext);
 
-  useEffect(() => {
-    api.get(`/products`).then(res => {
-      const found = res.data.find(p => p._id === id);
-      setProduct(found);
-    });
-  }, [id]);
-
-  const addToCart = async () => {
-    await api.post("/orders", {
-      products: [{ product: product._id, quantity: 1 }],
-      total: product.price
-    }, { headers: { Authorization: `Bearer ${token}` } });
-    alert("Order placed!");
+useEffect(() => {
+  const fetchProducts = async () => {
+    try {
+      const { data } = await API.get("/api/products");
+      console.log(data); // check in browser console
+      setProducts(data);
+    } catch (error) {
+      console.error("Error fetching products:", error);
+    }
   };
 
-  if (!product) return <p>Loading...</p>;
+  fetchProducts();
+}, []);
+
+
 
   return (
-    <div className="product-details">
-      <h2>{product.title}</h2>
-      <p>{product.description}</p>
-      <p>${product.price}</p>
-      {token && <button onClick={addToCart}>Buy Now</button>}
+    <div className="products-page">
+      <h1>Products</h1>
+      {products.length === 0 ? (
+        <p>No products available</p>
+      ) : (
+        <div className="products-grid">
+          {products.map((product) => (
+            <ProductCard
+              key={product._id}
+              product={product}
+              onAdd={() => addToCart(product)}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
-}
+};
 
+export default ProductPage;

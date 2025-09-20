@@ -1,27 +1,41 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import HomePage from "./pages/HomePage";
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
-import ProductPage from "./pages/ProductPage";
-import CartPage from "./pages/CartPage";
-import { AuthProvider } from "./context/AuthContext";
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
 
+//pages
+import LoginPage from './pages/LoginPage';
+import SignupPage from './pages/SignupPage';
+import HomePage from './pages/HomePage'
+import Navbar from './components/Navbar'
+// import ProductPage from './pages/ProductPage';
+import CartPage from './pages/CartPage';
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+       <Router>
         <Navbar />
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          {/*Public Routes*/}
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/product/:id" element={<ProductPage />} />
-          <Route path="/cart" element={<CartPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/" element={<HomePage />} />
+          {/* Protected Routes */}
+          <Route
+            path="/cart"
+            element={
+              <ProtectedRoute>
+                <CartPage />
+              </ProtectedRoute>
+            }
+          />
+          {/* <Route path="/product/:id" 
+          element={
+              <ProtectedRoute>
+                <ProductPage />
+              </ProtectedRoute>
+            } 
+          /> */}
         </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+      </Router>
   );
 }
 
