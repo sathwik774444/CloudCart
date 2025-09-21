@@ -10,7 +10,7 @@ const ProductPage = () => {
 useEffect(() => {
   const fetchProducts = async () => {
     try {
-      const { data } = await API.get("/api/products");
+      const { data } = await API.get("/products");
       console.log(data); // check in browser console
       setProducts(data);
     } catch (error) {

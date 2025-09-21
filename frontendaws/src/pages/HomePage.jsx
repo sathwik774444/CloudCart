@@ -1,37 +1,23 @@
-// import { useEffect, useState } from "react";
-// import api from "../api";
-// import ProductCard from "../components/ProductCard";
-
-// export default function HomePage() {
-//   const [products, setProducts] = useState([]);
-
-//   useEffect(() => {
-//     api.get("/products").then(res => setProducts(res.data));
-//   }, []);
-
-//   return (
-//     <div className="container">
-//       <h2>Products</h2>
-//       <div className="product-grid">
-//         {products.map((p) => (
-//           <ProductCard key={p._id} product={p} />
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }
 import React, { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
-import axios from 'axios';
+// import axios from 'axios';
+import API from "../services/api";
 
 const Home = () => {
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
 
-  useEffect(() => {
-    axios.get('/api/products')
-      .then(res => setProducts(res.data))
-      .catch(err => console.log(err));
+    useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await API.get("/api/products");
+        console.log("Products from Api:",res.data);
+        setProducts(res.data);
+      } catch (err) {
+        console.error("Error fetching products:", err);
+      }
+    };
+    fetchProducts();
   }, []);
 
   const addToCart = (product) => {
@@ -41,11 +27,15 @@ const Home = () => {
 
   return (
     <div>
-      <h1>Products</h1>
-      <div className="product-grid">
-        {products.map(product => (
-          <ProductCard key={product._id} product={product} addToCart={addToCart} />
-        ))}
+      <h1 className="text-2xl font-bold mb-4">Products</h1>
+      <div className="grid grid-cols-3 gap-6">
+        {products.length > 0 ? (
+          products.map((product) => (
+            <ProductCard key={product._id} product={product} addToCart={addToCart} />
+          ))
+        ) : (
+          <p>No products found.</p>
+        )}
       </div>
       <div>
         <h2>Cart ({cart.length})</h2>

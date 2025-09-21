@@ -20,7 +20,7 @@ app.use(cors());
 // Routes
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/products", require("./routes/productRoutes"));
-app.use("/api/orders", require("./routes/orderRoutes"));
+app.use("/api/orders", require("./routes/cartRoutes"));
 
 // Start server
 const PORT = process.env.PORT || 5000;

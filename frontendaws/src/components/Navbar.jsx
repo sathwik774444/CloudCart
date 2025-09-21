@@ -1,13 +1,21 @@
 import { Link } from "react-router-dom";
-
+import '../styles/Home.css'
 function Navbar() {
   return (
-    <nav>
-      <Link to="/">Home</Link>
-      <Link to="/login">Login</Link>
-      <Link to="/signup">Signup</Link>
-      <Link to="/cart">Cart</Link>
-    </nav>
+     <header class="navbar">
+      <div class="logo">
+         <Link to="/">ColudCart</Link>
+      </div>
+      <div class="search-bar">
+          <input type="text" placeholder="Search for products..." />
+          <button>🔍</button>
+      </div>
+      <div class="nav-actions">
+            <Link to="/login">Login</Link>
+            <Link to="/cart">Cart 🛒</Link>
+      </div>
+    </header>
+    
   );
 }
 
