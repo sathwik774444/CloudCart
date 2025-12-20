@@ -54,9 +54,7 @@ const LoginPage = () => {
           onChange={(e) => setPassword(e.target.value)}
         /><br />
         <button type="submit">Login</button>
-        <p className="auth-switch">
-          Don't have an account?  <a href="/signup">SignUp</a>
-        </p>
+        <p className="auth-switch">Don't have an account?<a href="/signup">SignUp</a></p>
       </form>
     </div>
   );
